@@ -2,7 +2,7 @@
 
 Theo dõi EXP và lập kế hoạch Primostar trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
 
-**[Tải APK Android 2.6.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.6.0/Sword-Staff-2.6.0.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
+**[Tải APK Android 0.0.2](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.2/Sword-Staff-0.0.2.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
 
 Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ liệu trên máy và không truy cập tài khoản game. Để tải từ kho riêng tư, hãy đăng nhập GitHub bằng tài khoản có quyền truy cập.
 
@@ -29,9 +29,13 @@ Chọn mùa và nhập cấp từng món, vật liệu đang có, thu nhập the
 
 ## Cài đặt và cập nhật
 
-Mở tệp APK trong phần **Assets** của [bản 2.6.0](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.6.0). Nếu đang dùng bản cũ cùng chữ ký, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
+Mở tệp APK trong phần **Assets** của [bản 0.0.2](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.2). Nếu đang dùng bản cũ cùng chữ ký, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
 
 Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, hãy mở lại để khôi phục lịch còn hiệu lực. Xem [cách xử lý khi chưa nhận được nhắc](android/README.md#thông-báo).
+
+## Phiên bản
+
+Các bản thử nghiệm dùng dãy `0.0.x`, bắt đầu từ `0.0.1`. Beta bắt đầu ở `0.1.1` và bản chính thức bắt đầu ở `1.0.0`. Nếu đã cài bản mang số cũ 2.6.0, có thể cập nhật lên 0.0.2 mà không cần gỡ ứng dụng.
 
 ## Phát triển
 
