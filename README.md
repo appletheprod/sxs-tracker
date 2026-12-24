@@ -1,34 +1,46 @@
 # SXS Tracker
 
-Theo dõi EXP nhân vật và EXP giường trong Sword × Staff. Người chơi nhập dữ liệu thủ công và tự nhận EXP trong game.
+Theo dõi EXP trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
 
-- [Android 2.4.0](android/README.md) chạy ngoại tuyến, dự báo cấp cuối mùa và nhắc khi giường đủ EXP.
-- [Web](web/README.md) chạy bằng Node.js 22. Đây là phiên bản riêng với giao diện và cơ chế nhắc khác Android.
+**[Tải APK Android 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.4.0/Sword-Staff-2.4.0.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
 
-## Kiểm thử
+Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ liệu trên máy và không truy cập tài khoản game. Để tải từ kho riêng tư, hãy đăng nhập GitHub bằng tài khoản có quyền truy cập.
 
-Chạy từ thư mục gốc với Node.js 22.
+<img src="docs/android-2.4.0.png" align="right" width="245" alt="SXS Tracker trên Android 14 với cấp hiện tại, đồng hồ đếm ngược, EXP giường và dự báo cuối mùa">
+
+## Dùng lần đầu
+
+1. **Chọn mùa.** Nhập ngày hiện tại, số ngày của mùa và giờ reset theo giờ Việt Nam. Ưu tiên lịch máy chủ nếu khác lịch gợi ý.
+2. **Nhập nhân vật và giường.** Điền EXP trên thanh, EXP mỗi giờ và lượng đang chờ nhận. Ví dụ ở S1, cấp 100 + 7 tương ứng tổng cấp 107.
+3. **Chọn mục tiêu.** Bật nhắc nếu muốn nhận thông báo khi giường tích đủ EXP. Khi thu giường trong game, bấm **Nhận EXP giường** trong ứng dụng để cập nhật thanh nhân vật.
+
+## Đọc màn hình chính
+
+- **Còn thiếu** là lượng EXP từ thanh nhân vật đến mốc đang theo dõi. **Tích thêm** đã trừ phần có sẵn trong giường.
+- **Chỉnh sửa → Chỉ đổi EXP/giờ** giữ phần đã tích. Chọn **Chỉnh sửa toàn bộ** để nhập lại tiến trình theo game.
+- **Dự báo cuối mùa** cho biết cấp dự kiến và tốc độ cần đạt. Có thể tính thêm lượt ngủ miễn phí và Temporal Crystal mà không thay đổi EXP thực.
+
+<br clear="right">
+
+## Cài đặt và cập nhật
+
+Mở tệp APK trong phần **Assets** của [bản 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.4.0). Nếu đang dùng 2.3.1, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
+
+Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, hãy mở lại để khôi phục lịch còn hiệu lực. Xem [cách xử lý khi chưa nhận được nhắc](android/README.md#thông-báo).
+
+## Phát triển
+
+| Thư mục | Nội dung |
+| --- | --- |
+| [android/](android/) | Ứng dụng Android, công cụ đóng gói và kiểm thử trên máy ảo |
+| [android/assets/](android/assets/) | Giao diện pixel art, bảng EXP và công thức tính |
+| [web/](web/) | Phiên bản web độc lập chạy bằng Node.js 22 |
+
+Chạy kiểm thử từ thư mục gốc với Node.js 22.
 
 ```sh
 (cd android && node test.cjs)
-(cd web && node test.cjs)
+(cd web && node test.cjs && node schedule.cjs)
 ```
 
-## Đóng gói Android
-
-Dùng Python 3 có thư viện cryptography và chạy trong thư mục android.
-
-```sh
-cd android
-python3 -m pip install cryptography
-export SXS_SIGNING_KEY="$HOME/sxs-tracker-signing.pem"
-python3 package.py Sword-Staff-2.4.0.apk
-python3 verify.py Sword-Staff-2.4.0.apk
-python3 receiver_test.py Sword-Staff-2.4.0.apk
-python3 build_probe.py
-python3 verify.py SXS-Probe.apk --probe
-```
-
-Nếu đường dẫn chưa tồn tại, trình đóng gói tạo khóa mới. Giữ khóa ngoài repo. Chỉ bản ký bằng đúng khóa cũ mới cài đè được lên ứng dụng đã phát hành.
-
-Hai script kiểm thử macOS dùng Android 14 ARM64. Sau khi tự build, kiểm tra SHA-256 bằng `shasum -a 256 android/*.apk` rồi cập nhật mã kiểm tra trong `Test-Android.command` và `android/features.zsh` theo đúng từng APK. Chạy `./Test-Features.command` để kiểm thử trên máy ảo riêng. Gói Probe chỉ dành cho môi trường thử nghiệm.
+Xem [hướng dẫn build và kiểm thử APK](android/README.md#build-apk) hoặc [chạy bản web trên máy](web/README.md). Khóa ký và dữ liệu người dùng được giữ ngoài kho mã nguồn.
