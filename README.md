@@ -1,8 +1,8 @@
 # SXS Tracker
 
-Theo dõi EXP trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
+Theo dõi EXP và lập kế hoạch Primostar trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
 
-**[Tải APK Android 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.4.0/Sword-Staff-2.4.0.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
+**[Tải APK Android 2.6.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.6.0/Sword-Staff-2.6.0.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
 
 Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ liệu trên máy và không truy cập tài khoản game. Để tải từ kho riêng tư, hãy đăng nhập GitHub bằng tài khoản có quyền truy cập.
 
@@ -19,12 +19,17 @@ Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ l
 - **Còn thiếu** là lượng EXP từ thanh nhân vật đến mốc đang theo dõi. **Tích thêm** đã trừ phần có sẵn trong giường.
 - **Chỉnh sửa → Chỉ đổi EXP/giờ** giữ phần đã tích. Chọn **Chỉnh sửa toàn bộ** để nhập lại tiến trình theo game.
 - **Dự báo cuối mùa** cho biết cấp dự kiến và tốc độ cần đạt. Có thể tính thêm lượt ngủ miễn phí và Temporal Crystal mà không thay đổi EXP thực.
+- **Speedup và Temporal Crystal** cộng 2 giờ EXP vào giường mỗi lượt. Bấm nhận khi đã thu giường trong game.
 
 <br clear="right">
 
+## Primostar trên Android
+
+Chọn mùa và nhập cấp từng món, vật liệu đang có, thu nhập theo giờ và phần thưởng mỗi ngày. Ứng dụng cập nhật số sao ngay khi nhập. So sánh dự báo cuối mùa với số sao nếu nâng đủ cấp đích, rồi xem vật liệu còn thiếu. Xem [cách tính và giới hạn dự báo](android/README.md#primostar).
+
 ## Cài đặt và cập nhật
 
-Mở tệp APK trong phần **Assets** của [bản 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.4.0). Nếu đang dùng 2.3.1, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
+Mở tệp APK trong phần **Assets** của [bản 2.6.0](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.6.0). Nếu đang dùng bản cũ cùng chữ ký, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
 
 Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, hãy mở lại để khôi phục lịch còn hiệu lực. Xem [cách xử lý khi chưa nhận được nhắc](android/README.md#thông-báo).
 
@@ -39,7 +44,7 @@ Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, h�
 Chạy kiểm thử từ thư mục gốc với Node.js 22.
 
 ```sh
-(cd android && node test.cjs)
+(cd android && node test.cjs && node planner-test.cjs && node probe-test.cjs)
 (cd web && node test.cjs && node schedule.cjs)
 ```
 

@@ -15,7 +15,7 @@ cli="$HOME/.android/bin/android-cli"
 adb="$ANDROID_HOME/platform-tools/adb"
 emu="$ANDROID_HOME/emulator/emulator"
 img=system-images/android-34/google_apis/arm64-v8a
-apk="$PWD/android/Sword-Staff-2.4.0.apk"
+apk="$PWD/android/Sword-Staff-2.6.0.apk"
 out="$PWD/qa-results/$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$out"
 exec > >(tee "$out/run.log") 2>&1
@@ -58,8 +58,8 @@ install_sdk() {
  if (( rc )); then echo "Không cài được $1."; return $rc; fi
  echo "Đã cài $1."
 }
-echo "Kiểm tra APK Sword x Staff 2.4.0"
-echo "3f4f27cca8649c9cdce2b3d139839a1fe706d1a6206e2d45e81087ae6f524594  $apk" | shasum -a 256 -c -
+echo "Kiểm tra APK Sword x Staff 2.6.0"
+echo "23f1a18755c9bc7807ddcbae689de63abf14de63874569da0a8ad4972dcb3722  $apk" | shasum -a 256 -c -
 echo "Chuẩn bị Android 14 ARM64..."
 [[ -x "$adb" ]] || install_sdk platform-tools
 [[ -x "$emu" ]] || install_sdk emulator

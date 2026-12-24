@@ -1,8 +1,8 @@
 # SXS Tracker cho Android
 
-[APK 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.4.0/Sword-Staff-2.4.0.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.4.0) · [Tổng quan](../README.md)
+[APK 2.6.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.6.0/Sword-Staff-2.6.0.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.6.0) · [Tổng quan](../README.md)
 
-Gói `vn.sx.bed` · versionCode 8 · Android 8.0 trở lên (API 26) · target API 34.
+Gói `vn.sx.bed` · bản nguồn 2.6.0 · versionCode 10 · Android 8.0 trở lên (API 26) · target API 34.
 
 ## Thiết lập theo máy chủ
 
@@ -31,7 +31,25 @@ Lịch S1 tính từ ngày mở máy chủ, gồm 11 ngày trước Aqualis. N�
 
 Dự báo giả định tốc độ hiện tại giữ nguyên, nhận giường trước khi đầy và mở khóa cấp mùa ngay khi chạm trần. Kết quả phụ thuộc ngày kết thúc thực tế. Cấp cuối bảng EXP không phải cam kết có thể đạt trong mùa.
 
-Mặc định chỉ tính EXP giường. Mỗi lượt ngủ miễn phí hoặc Temporal Crystal dự kiến tương đương 2 giờ. Đánh dấu nếu hôm nay đã ngủ và chỉ nhập số viên còn định dùng. Các giả định này chỉ thay đổi dự báo. Khi dùng vật phẩm trong game, cập nhật số liệu thực và giảm số viên còn dự kiến.
+Mặc định chỉ tính EXP giường. Mỗi lượt ngủ miễn phí hoặc Temporal Crystal dự kiến tương đương 2 giờ. Đánh dấu nếu hôm nay đã ngủ và chỉ nhập số viên còn định dùng. Các giả định này chỉ thay đổi dự báo. Sau khi dùng trong game, bấm **Speedup 2h miễn phí** hoặc **Temporal Crystal** một lần để ghi vào giường. Thanh nhân vật chỉ thay đổi khi nhận EXP. Lượt miễn phí được khóa đến giờ reset và mỗi viên giảm một lượt dự kiến nếu còn. Dự báo giới hạn 100 viên/ngày. Nếu không đủ chỗ cho hai giờ, nhận EXP trước.
+
+## Primostar
+
+Chọn S1–S7 và nhập tổng sao đã có. Chọn mục tiêu tổng sao hoặc hạng C–SSS. Bảng trên cùng cập nhật ngay trong lúc nhập.
+
+| Cột | Ý nghĩa |
+| --- | --- |
+| Hiện tại | Tổng sao nếu quy đổi điểm hiện có |
+| Cuối mùa | Ước tính theo thời gian, EXP và vật liệu đủ để nâng các ô được phép |
+| Theo đích | Tổng sao nếu nâng đủ cấp đích. Dấu * báo cấp chưa mở ở SL dự kiến |
+
+**Theo lịch EXP** dùng ngày và giờ reset của hồ sơ đang theo dõi. Nhập ngày, giờ, phút để thử một khoảng thời gian cố định. Tự tính SL dùng tốc độ giường, EXP chưa nhận và các lượt tăng tốc dự kiến. Sửa SL hoặc % để thử cấp nhân vật thủ công. S7 và các mùa khác hồ sơ cần nhập thời gian và SL. S7 chưa xác minh được trần SL.
+
+**Túi đồ và thu nhập** tính số vật liệu đang có cộng thu nhập theo giờ, kể cả phút lẻ, và thu nhập ngày nhân số khoảng 24 giờ trọn vẹn. Nhập số trong túi ở thời điểm xem và cập nhật lại sau khi nhận vật liệu trong game. Để 0 với nguồn chưa biết. Phần thưởng ngẫu nhiên và cửa hàng chỉ được tính nếu bạn nhập vào thu nhập. Cát ghép một chiều 5:1. Fantomon dùng chung cấp thường, tách từng ô trên trần. Treats làm tròn lên riêng cho giai đoạn chung và từng ô.
+
+**Đặt mốc tiếp theo** chọn thêm một sao so với dự báo. Đề xuất ưu tiên ô thấp có thể nâng, so các cách chia Rolla giữa trang bị và di vật để lấy nhiều điểm nhất theo thứ tự này. Đây là một cách phân bổ, có thể tồn tại phương án tốt hơn. Nếu chưa đủ mốc, app đề xuất thêm cấp và tính lượng nguyên liệu cần bù. Chỉnh một ô đích để trở về thủ công. Mặc định mọi món đã đạt trần thường. Kỹ năng cao hơn cấp nhân vật có cảnh báo do hai trang tham khảo khác nhau.
+
+Hệ số quy đổi cố định theo mùa. Ví dụ S1 có 272 điểm và chưa có sao từ trước thì nhận 10 sao cố định cộng 2 sao quy đổi. Cần thêm 28 điểm để đạt 13 sao. Thời gian còn lại làm thay đổi mức điểm có thể đạt và số điểm cần kiếm mỗi ngày.
 
 ## Thông báo
 
@@ -50,9 +68,11 @@ python3 -m venv "$HOME/.venvs/sxs-tracker"
 python3 -m pip install cryptography
 export SXS_SIGNING_KEY="$HOME/sxs-tracker-signing.pem"
 node test.cjs
-python3 package.py Sword-Staff-2.4.0.apk
-python3 verify.py Sword-Staff-2.4.0.apk
-python3 receiver_test.py Sword-Staff-2.4.0.apk
+node planner-test.cjs
+node probe-test.cjs
+python3 package.py Sword-Staff-2.6.0.apk
+python3 verify.py Sword-Staff-2.6.0.apk
+python3 receiver_test.py Sword-Staff-2.6.0.apk
 ```
 
 Nếu tệp khóa chưa tồn tại, trình đóng gói sẽ tạo khóa mới. Giữ khóa ngoài repo và sao lưu riêng. Muốn cập nhật bản đã phát hành, cần dùng đúng khóa ký cũ. Bản tự build bằng khóa khác chỉ nên cài trên máy thử riêng.
@@ -65,7 +85,7 @@ Chạy tiếp trong cùng môi trường và thư mục để ký gói kiểm th
 python3 build_probe.py
 python3 verify.py SXS-Probe.apk --probe
 cd ..
-shasum -a 256 android/Sword-Staff-2.4.0.apk android/SXS-Probe.apk
+shasum -a 256 android/Sword-Staff-2.6.0.apk android/SXS-Probe.apk
 ```
 
 Hai script macOS dùng Android SDK tại `$HOME/Library/Android/sdk` và ảnh máy ảo Android 14 ARM64. Với bản tự build, đối chiếu và cập nhật SHA-256 của app trong [Test-Android.command](../Test-Android.command) và của Probe trong [features.zsh](features.zsh).
@@ -76,6 +96,8 @@ Hai script macOS dùng Android SDK tại `$HOME/Library/Android/sdk` và ảnh m
 Bản 2.4.0 đã qua kiểm thử trên Android 14 ARM64. Bài thử cấp sẵn quyền thông báo và thao tác biểu mẫu qua WebView. Chưa xác minh trên mọi thiết bị hoặc chế độ tiết kiệm pin. Gói Probe chỉ dùng để kiểm thử.
 
 ## Nguồn tham khảo
+
+- [Primostar](https://www.purrwikimania.com/primostars) và [chi phí nâng cấp](https://www.purrwikimania.com/level-costs) của Purrwikimania — bảng điểm, điều kiện mở cấp và giá từng cấp.
 
 - [Purrwikimania · EXP nhân vật](https://www.purrwikimania.com/xp) — đã đối chiếu chi phí từng cấp và tổng tích lũy cho 250 dòng cấp thường và 850 dòng cấp mùa.
 - [QY Maple](https://qymaple.github.io/sxs-research-global/maple-sxs-timeline.html) và [Purrwikimania](https://www.purrwikimania.com/timeline) — lịch mùa tham khảo.

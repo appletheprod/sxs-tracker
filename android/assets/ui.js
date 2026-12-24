@@ -48,6 +48,13 @@ function render(){
  if(editing||!p)return
  const now=Date.now(),a=snapshot(p,now),over=now>=a.end,stop=over||p.pause||!a.next
  renderProjection(now,a)
+ const state=boostState(p,now)
+ $('freeBoost').disabled=!!stop||state.free
+ $('crystalBoost').disabled=!!stop||state.count>=100
+ txt('freeBoost',state.free?'Đã dùng hôm nay':'Speedup 2h miễn phí')
+ txt('crystalBoost','Temporal Crystal · +2h')
+ txt('boostHint','Mỗi lượt +'+fmt(Number((p.rate*2).toFixed(6)))+' EXP giường · '+state.count+'/100 viên hôm nay')
+
  txt('seasonTitle',(p.s?'S'+p.s:'Trước mùa')+' · Ngày '+Math.min(p.days,Math.max(1,a.day))+'/'+p.days)
  txt('remaining',over?'Đã kết thúc':a.end-now<D?'Còn '+clock(a.end-now):'Còn '+Math.floor((a.end-now)/D)+' ngày '+Math.floor((a.end-now)%D/H)+' giờ')
  pct('seasonBar',(now-a.end+D*p.days)/(D*p.days));txt('dates',seasons[p.s]+' · Kết thúc '+date(a.end)+' (VN)')
@@ -102,6 +109,7 @@ function preview(){
 }
 function page(b){second=b;show('setupArt',!b);show('one',!b);show('two',b);txt('step',b?'BƯỚC 2 / 2':'BƯỚC 1 / 2');txt('error','');window.scrollTo(0,0)}
 function setup(){
+ show('tabs',false);txt('boostResult','')
  editing=true;show("choices",false);show("resetNote",!!p)
  show('home',false);show('setup',true);show('edit',false);show('cancel',!!p)
  let q=p||{s:1,l:'',x:0,bank:0,rate:'',hours:36,days:days[1],reset:300},a=p?snapshot(p,Date.now()):null
@@ -111,7 +119,7 @@ function setup(){
  else $('goal').value=''
  page(false);preview()
 }
-function home(){editing=false;$('preferences').open=false;show('choices',false);show('quick',false);show('home',true);show('setup',false);show('edit',true);render();window.scrollTo(0,0)}
+function home(){editing=false;show('tabs',true);show('stars',false);$('preferences').open=false;show('choices',false);show('quick',false);show('home',true);show('setup',false);show('edit',true);render();window.scrollTo(0,0)}
 $('season').onchange=()=>{$('days').value=days[+val('season')];$('day').value=1;preview()}
 function pickSeasonLevel(){
  const s=+val('season'),n=+val('sl')
@@ -124,7 +132,7 @@ $('forward').onclick=()=>{for(let id of ['day','days','reset'])if(!$(id).reportV
  if(+val('day')>+val('days'))return txt('error','Ngày hiện tại vượt quá độ dài mùa.')
  page(true)}
 $('back').onclick=()=>page(false);$('edit').onclick=()=>{
- editing=true;show('home',false);show('edit',false);show('choices',true);window.scrollTo(0,0)
+ editing=true;show('tabs',false);show('home',false);show('edit',false);show('choices',true);window.scrollTo(0,0)
 }
 $('closeChoices').onclick=$('quit').onclick=home
 $('all').onclick=setup
@@ -158,10 +166,20 @@ $('setup').onsubmit=e=>{
  if(!Number.isSafeInteger(x)||x<0||x>=Math.max(1,cost(s,l)))return txt('error','Kiểm tra EXP hiện tại. Phải nhỏ hơn mốc tiếp theo và bằng 0 nếu đã tối đa.')
  if(!(rate>=1&&rate*hours<=Number.MAX_SAFE_INTEGER)||!Number.isSafeInteger(bank)||bank<0||bank>Math.floor(rate*hours))return txt('error','Kiểm tra tốc độ và EXP giường. Lượng chưa nhận không được vượt sức chứa.')
  const notify=$('notify').checked
- save({...(p&&p.s===s?{daily:p.daily,usedDay:p.usedDay,crystals:p.crystals}:{}),s,l,rate,x,bank,carry:0,target:targetFor(s,l,+val('goal')),start,hours,reset,days:+val('days'),first:dayIndex(start,reset)-Number(val('day'))+1,notify})
+ save({plans:p&&p.plans,freeAt:p&&p.freeAt,crystalAt:p&&p.crystalAt,crystalCount:p&&p.crystalCount,...(p&&p.s===s?{daily:p.daily,usedDay:p.usedDay,crystals:p.crystals}:{}),s,l,rate,x,bank,carry:0,target:targetFor(s,l,+val('goal')),start,hours,reset,days:+val('days'),first:dayIndex(start,reset)-Number(val('day'))+1,notify})
  home();if(notify&&N&&!N.allowed())N.ask()
 }
-$('claim').onclick=()=>{if(!p.pause){save(claim(p,Date.now()));render()}}
+function useBoost(free){
+ const result=speedup(p,Date.now(),free)
+ if(result.error)return txt('boostResult',result.error)
+ save(result.q)
+ $('preferences').open=false
+ txt('boostResult',(free?'Miễn phí':'1 Temporal Crystal')+' · Đã cộng '+fmt(result.added)+' EXP vào giường.')
+ render()
+}
+$('freeBoost').onclick=()=>useBoost(true)
+$('crystalBoost').onclick=()=>useBoost(false)
+$('claim').onclick=()=>{txt('boostResult','');if(!p.pause){save(claim(p,Date.now()));render()}}
 $('bell').onclick=()=>{save({...p,notify:!p.notify});if(p.notify&&N&&!N.allowed())N.ask();render()}
 $('settings').onclick=()=>N.settings()
 let priorPermission=!!(N&&N.allowed())
@@ -192,7 +210,7 @@ $('preferences').ontoggle=()=>{
  openedDay=dayIndex(now,p.reset)
  txt('calendarHint',timing(p.s));txt('planError','')
  $('today').value=a.day;$('duration').value=p.days
- $('daily').checked=!!p.daily;$('used').checked=p.usedDay===openedDay
+ $('daily').checked=!!p.daily;$('used').checked=boostState(p,now).free;$('used').disabled=p.freeAt!=null&&dayIndex(p.freeAt,p.reset)>=openedDay
  $('daily').onchange();$('crystals').value=p.crystals||0
 }
 $('maple').onclick=()=>{

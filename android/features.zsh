@@ -6,7 +6,7 @@ out=$3
 adb="$ANDROID_HOME/platform-tools/adb"
 bridge() { "$adb" -s "$device" "$@"; }
 [[ "$device" == emulator-* && "$name" == SXS_QA_* && $(bridge emu avd name | tr -d '\r' | head -1) == "$name" ]] || exit 2
-echo "45df8ba42d2b064881dae0216e24e3fb7fc7ab83cd907a9a8c083c457ea3ffb2  android/SXS-Probe.apk" | shasum -a 256 -c -
+echo "7b5e6cb2aa0d553f32e2f219b16be46611edde5f9c2111c573f165817bef0d85  android/SXS-Probe.apk" | shasum -a 256 -c -
 bridge install android/SXS-Probe.apk
 bridge shell pm grant vn.sx.bed android.permission.POST_NOTIFICATIONS
 probe() {

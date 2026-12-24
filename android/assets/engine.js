@@ -59,12 +59,12 @@ function changeRate(p,rate,t){
 }
 
 // Forecast only. Future bonuses never enter claim(), snapshot() or a real alarm.
-function forecast(p,t,a=snapshot(p,t)){
- if(t>=a.end||t<p.start||a.day<1||p.pause||!a.next)return null
- const index=dayIndex(t,p.reset)
- const free=p.daily?Math.max(0,p.days-a.day+(p.usedDay===index?0:1)):0
- const crystals=p.crystals||0
- const duration=a.end-t-1+2*H*(free+crystals)
+function forecast(p,t,a=snapshot(p,t),end=a.end){
+ if(t>=end||t<p.start||a.day<1||p.pause||!a.next)return null
+ const resets=dayIndex(end-1,p.reset)-dayIndex(t,p.reset)
+ const free=p.daily?Math.max(0,resets+(boostState(p,t).free?0:1)):0
+ const crystals=Math.min(p.crystals||0,100*(resets+1)-boostState(p,t).count)
+ const duration=end-t-1+2*H*(free+crystals)
  const ordinary=p.l<cap(p.s)
  const toCap=ordinary?totalCost(p.s,p.l,cap(p.s))-p.x:Infinity
  const bank=Math.min(a.bank,toCap)
@@ -84,5 +84,27 @@ function forecast(p,t,a=snapshot(p,t)){
  while(level<max(p.s)&&available>=cost(p.s,level)){
   available-=cost(p.s,level);level++
  }
- return {level,short:Math.max(0,needed-earned),rate,free,crystals,earned}
+ return {level,available,short:Math.max(0,needed-earned),rate,free,crystals,earned}
+}
+
+// Timestamp of the reset, independent of changes to the season's day counter.
+function boostState(p,t){
+ const day=dayIndex(t,p.reset)
+ return {day,free:p.usedDay===day||p.freeAt!=null&&dayIndex(p.freeAt,p.reset)>=day,
+  count:p.crystalAt!=null&&dayIndex(p.crystalAt,p.reset)>=day?p.crystalCount:0}
+}
+function speedup(p,t,free){
+ const a=snapshot(p,t),state=boostState(p,t)
+ if(p.pause||!a.next||t<p.start||t>=a.end||a.day<1)return {error:'Kiểm tra ngày mùa và cấp hiện tại.'}
+ if(free&&state.free)return {error:'Đã dùng lượt miễn phí hôm nay.'}
+ if(!free&&state.count>=100)return {error:'Đã dùng 100 viên hôm nay.'}
+ // Reuse the normal accrual clock but reject overflow before consuming anything.
+ const base={...p,start:t,bank:a.bank,carry:a.carry}
+ const gain=accrual({...base,bank:0,hours:Math.max(3,p.hours)},t+2*H)
+ if(gain.bank>a.ceiling-a.bank||gain.bank===a.ceiling-a.bank&&gain.carry)
+  return {error:'Không đủ chỗ cho 2 giờ. Nhận EXP giường trước khi tăng tốc.'}
+ const q={...base,bank:a.bank+gain.bank,carry:gain.carry}
+ if(free){q.usedDay=state.day;q.freeAt=t}
+ else{q.crystals=Math.max(0,(p.crystals||0)-1);q.crystalAt=t;q.crystalCount=state.count+1}
+ return {q,added:gain.bank}
 }

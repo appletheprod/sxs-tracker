@@ -37,6 +37,7 @@
 <p id="resetNote" hidden>Lưu sẽ đặt lại tiến trình từ số liệu trên và xóa lịch sử nhận gần nhất.</p><button class="primary" id="save">Bắt đầu theo dõi</button><button type="button" class="flat" id="back">Quay lại</button></div>
 <p id="error" role="alert"></p><button type="button" class="flat" id="cancel">Hủy chỉnh sửa</button>
 </div></form>
+<nav class="pair" id="tabs" hidden aria-label="Chức năng"><button id="xpTab" aria-pressed="true">EXP</button><button id="starTab" aria-pressed="false">★ Primostar</button></nav>
 <div id="home" hidden>
 <div id="calendar" class="line"><b id="seasonTitle"></b><span id="remaining"></span></div>
 <section class="hero">
@@ -52,6 +53,8 @@
 <div class="line bed"><b><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f8b964" d="M0 2h2v7h12V6h2v9h-2v-3H2v3H0z"/><path fill="#ffe9c7" d="M2 5h4v1h1v2H2z"/><path fill="#c18aff" d="M7 4h5v1h2v4H7z"/><path fill="#8b51db" d="M9 7h5v2H9z"/></svg>EXP giường</b><span id="speed"></span></div>
 <div class="line bank"><b id="stored"></b><small id="full"></small></div><div class="track gold"><i id="bedBar"></i></div>
 <small id="more"></small><button class="primary" id="claim">Nhận EXP giường</button>
+<div class="pair boosts"><button id="freeBoost">Speedup · 2h</button><button id="crystalBoost">Temporal Crystal</button></div>
+<small id="boostHint"></small><p id="boostResult" role="status"></p>
 <p id="receipt" role="status"></p></section>
 <details class="panel" id="projection"><summary><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#b28aff" d="M5 0h6v2h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2z"/><path fill="#7241c2" d="M4 8h6V6h3v4h-2v1H5V10H4z"/><path fill="#fff" d="M4 4h2V2h2v2H6v2H4z"/><path fill="#ffc869" d="M4 13h8v1h2v2H2v-2h2z"/></svg><b>Dự báo cuối mùa</b><span id="predLv"></span></summary>
 <div class="line"><h2 id="expected"></h2><small id="outcome"></small></div>
@@ -65,11 +68,68 @@
 <label class="line">Ngủ miễn phí mỗi ngày (+2 giờ)<input type="checkbox" id="daily"></label>
 <label class="line" id="usedRow">Đã dùng lượt hôm nay<input type="checkbox" id="used"></label>
 <label>Temporal Crystal dự kiến dùng từ bây giờ<input type="number" id="crystals" min="0" max="99999" step="1"></label>
-<small>Mỗi viên tương đương 2 giờ. Khi đã dùng, giảm số viên còn dự kiến và cập nhật EXP thực trong game.</small>
+<small>Mỗi viên tương đương 2 giờ. Bấm Temporal Crystal để cộng vào giường và giảm số viên dự kiến. Đây không phải số dư túi đồ.</small>
 <p id="planError" role="alert"></p><button class="primary" id="apply">Lưu dự báo và lịch</button>
 </details></details>
 <section class="panel"><div class="line"><b><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd277" d="M5 0h4v2H7v2H6v5h2v2h6v-1h2v2h-2v2h-3v1H5v-1H3v-2H1V9H0V5h2V2h3z"/><path fill="#fff2ac" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2zM3 4h2v4H3z"/></svg>Nhắc lên cấp</b><button id="bell"></button></div><p id="message"></p><button id="settings" class="flat" hidden>Cài đặt thông báo Android</button></section>
 <details class="panel"><summary><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffac50" d="M7 0h2v3h2v2h5v3h-2v2h-2v5H9v-2H7v2H4v-5H2V8H0V5h5V3h2z"/><path fill="#ffe686" d="M7 2h2v3h2v1h3v1h-2v2h-2v3H9v-1H7v1H6V9H4V7H2V6h3V5h2z"/><path fill="#fff" d="M6 6h2v2H6z"/></svg><b>Các mốc tiếp theo</b></summary><div id="list"></div><small>Dự báo nếu nhận đều trước khi giường đầy. EXP thường và EXP mùa được tính riêng.</small></details>
 <footer>Chỉ theo dõi trên máy này. Hãy nhận trong game cùng lúc và chỉnh lại số liệu khi tốc độ thay đổi.<br>EXP · Purrwikimania<br>Lịch tham khảo · QY Maple và Purrwikimania</footer>
-</div></main>
-<script src="data.js"></script><script src="engine.js"></script><script src="ui.js"></script></body></html>
+</div>
+<section id="stars" hidden>
+<div class="panel">
+<div class="line"><h1>Primostar</h1><select id="psSeason" aria-label="Mùa Primostar"></select></div>
+<p id="psInfo"></p>
+</div>
+<div class="scoreBox" aria-live="polite">
+<div class="trio"><div>Hiện tại<strong id="psNow"></strong></div><div>Cuối mùa<strong id="psReach"></strong></div><div>Theo đích<strong id="psThen"></strong></div></div>
+<div class="track gold"><i id="psBar"></i></div>
+<div id="psProgress"></div><div id="psGap"></div>
+</div>
+<section class="panel">
+<h2>Thời gian còn lại</h2>
+<label class="line">Theo lịch EXP<input type="checkbox" id="psClock"></label>
+<div class="trio"><label>Ngày<input id="psDays" inputmode="numeric"></label><label>Giờ<input id="psHours" inputmode="numeric"></label><label>Phút<input id="psMinutes" inputmode="numeric"></label></div>
+<p id="psTime"></p>
+</section>
+<div class="panel">
+<h2>Mục tiêu Primostar</h2>
+<p id="psGrade"></p><p id="psNext"></p><button id="psPick" class="wide">Đặt mốc tiếp theo</button><details><summary>So sánh các mốc cuối mùa</summary><div id="psRanks"></div></details>
+<div class="pair"><label>Đã có từ mùa trước<input id="psPrior" inputmode="numeric"></label><label>Mục tiêu tích lũy<input id="psTarget" inputmode="numeric"></label></div>
+<label>Chọn mốc<select id="psMark"><option value="-1">Theo tổng Primostar</option></select></label>
+</div>
+<section class="panel">
+<h2>Nhân vật</h2>
+<small>Nhập phần vượt trần (+SL), không nhập tổng cấp. Chỉ tính khi đã mở cấp mùa.</small>
+<div class="pair"><label>SL hiện tại<input id="psSl" inputmode="numeric"></label><label>SL dự kiến<input id="psEnd" inputmode="numeric"></label></div>
+<div class="pair"><label>% EXP hiện tại<input id="psPct" inputmode="numeric"></label><label>% EXP dự kiến<input id="psEndPct" inputmode="numeric"></label></div>
+<small>Chỉ nhập phần trăm nguyên đã hoàn thành. Ví dụ 50,9% nhập 50.</small>
+<button class="wide" id="psSync">Tự tính SL theo EXP và thời gian</button>
+<p id="psSyncNote"></p>
+</section>
+<details class="panel" open><summary>Túi đồ và thu nhập</summary>
+<small>Nhập lượng đang có, thu nhập mỗi giờ từ xe và phần nhận thêm mỗi 24 giờ trọn vẹn. Để 0 nếu chưa biết. Dùng dấu phẩy cho phần lẻ. Không tính trùng hai nguồn.</small>
+<div id="psBag"></div></details>
+<section class="panel">
+<h2>Kế hoạch nâng cấp</h2>
+<label class="line">Tự đề xuất khi nhập<input type="checkbox" id="psAuto"></label>
+<small>Chỉnh ô đích để chuyển sang thủ công. Cột cuối mùa tính riêng theo vật liệu có thể kiếm được.</small>
+<p>Nhập cấp đầy đủ từng ô. Mặc định các món đã đạt trần thường. Chọn nhóm dùng cho đề xuất.</p><p>Fantomon dùng chung cấp thường và EXP ở ô 1. Qua trần, mỗi ô có cấp riêng. Treats làm tròn riêng cho phần chung và từng ô.</p>
+<div id="psGroups"></div>
+<button class="primary" id="psSuggest">Đề xuất theo mốc</button>
+<small>Ưu tiên ô thấp có thể nâng, so các cách chia Rolla giữa trang bị và di vật. Nếu thiếu, đề xuất thêm cấp để đạt mốc. Đây là một phương án ước tính.</small>
+<button class="flat" id="psClear">Đặt đích từng món về hiện tại</button>
+<p id="psError" role="alert"></p>
+</section>
+
+<div id="psResults">
+<section class="panel"><h2>Nguyên liệu cần thêm</h2><p id="psRoute"></p>
+<div id="psBill"></div><p id="psPace"></p>
+<details><summary>Cấp có thể đạt cuối mùa</summary><div id="psAffordable"></div></details>
+<p id="psSand"></p><p id="psFeed"></p>
+<details><summary>Chi phí từng ô</summary><div id="psItems"></div></details>
+</section>
+<details class="panel"><summary>Điểm cuối mùa và cách quy đổi</summary><div id="psPoints"></div></details>
+</div>
+<footer>Tham khảo Purrwikimania · Primostars & Level-up Costs<br>Dự báo theo thu nhập đã nhập. Không tự ước tính phần thưởng ngẫu nhiên.</footer>
+</section></main>
+<script src="data.js"></script><script src="engine.js"></script><script src="star-data.js"></script><script src="stars.js"></script><script src="ui.js"></script><script src="star-ui.js"></script></body></html>
