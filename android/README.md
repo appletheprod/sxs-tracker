@@ -1,6 +1,6 @@
 # SXS Tracker cho Android
 
-[APK 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.4.0/Sword-Staff-2.4.0.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.4.0) · [Tổng quan](../README.md)
+[APK 0.0.1](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.1/Sword-Staff-0.0.1.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.1) · [Tổng quan](../README.md)
 
 Gói `vn.sx.bed` · versionCode 8 · Android 8.0 trở lên (API 26) · target API 34.
 
@@ -50,9 +50,9 @@ python3 -m venv "$HOME/.venvs/sxs-tracker"
 python3 -m pip install cryptography
 export SXS_SIGNING_KEY="$HOME/sxs-tracker-signing.pem"
 node test.cjs
-python3 package.py Sword-Staff-2.4.0.apk
-python3 verify.py Sword-Staff-2.4.0.apk
-python3 receiver_test.py Sword-Staff-2.4.0.apk
+python3 package.py Sword-Staff-0.0.1.apk
+python3 verify.py Sword-Staff-0.0.1.apk
+python3 receiver_test.py Sword-Staff-0.0.1.apk
 ```
 
 Nếu tệp khóa chưa tồn tại, trình đóng gói sẽ tạo khóa mới. Giữ khóa ngoài repo và sao lưu riêng. Muốn cập nhật bản đã phát hành, cần dùng đúng khóa ký cũ. Bản tự build bằng khóa khác chỉ nên cài trên máy thử riêng.
@@ -65,7 +65,7 @@ Chạy tiếp trong cùng môi trường và thư mục để ký gói kiểm th
 python3 build_probe.py
 python3 verify.py SXS-Probe.apk --probe
 cd ..
-shasum -a 256 android/Sword-Staff-2.4.0.apk android/SXS-Probe.apk
+shasum -a 256 android/Sword-Staff-0.0.1.apk android/SXS-Probe.apk
 ```
 
 Hai script macOS dùng Android SDK tại `$HOME/Library/Android/sdk` và ảnh máy ảo Android 14 ARM64. Với bản tự build, đối chiếu và cập nhật SHA-256 của app trong [Test-Android.command](../Test-Android.command) và của Probe trong [features.zsh](features.zsh).
@@ -73,7 +73,7 @@ Hai script macOS dùng Android SDK tại `$HOME/Library/Android/sdk` và ảnh m
 - `./Test-Android.command` kiểm tra cài đặt và khởi động.
 - `./Test-Features.command` tạo máy ảo riêng để thử dự báo, nhắc nền, nhận EXP và mở lại. Mỗi lần chạy tạo thêm một máy ảo. Kết quả ở `qa-results/`.
 
-Bản 2.4.0 đã qua kiểm thử trên Android 14 ARM64. Bài thử cấp sẵn quyền thông báo và thao tác biểu mẫu qua WebView. Chưa xác minh trên mọi thiết bị hoặc chế độ tiết kiệm pin. Gói Probe chỉ dùng để kiểm thử.
+Bản 0.0.1 đã qua kiểm thử trên Android 14 ARM64. Bài thử cấp sẵn quyền thông báo và thao tác biểu mẫu qua WebView. Chưa xác minh trên mọi thiết bị hoặc chế độ tiết kiệm pin. Gói Probe chỉ dùng để kiểm thử.
 
 ## Nguồn tham khảo
 

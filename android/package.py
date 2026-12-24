@@ -29,7 +29,7 @@ def manifest(qa=False):
   return node(0x102,x+H(20,20,len(attrs),0,0,0)+a)+children+node(0x103,x)
  def intent(action,launcher=False):
   return tag('intent-filter',{},tag('action',{'name':'android.intent.action.'+action})+(tag('category',{'name':'android.intent.category.LAUNCHER'}) if launcher else b''))
- body=tag('manifest',{'package':pkg,'versionCode':8,'versionName':'2.4.0'},
+ body=tag('manifest',{'package':pkg,'versionCode':8,'versionName':'0.0.1'},
  tag('uses-sdk',{'minSdkVersion':26,'targetSdkVersion':34})+
  tag('uses-permission',{'name':'android.permission.POST_NOTIFICATIONS'})+
  tag('uses-permission',{'name':'android.permission.RECEIVE_BOOT_COMPLETED'})+

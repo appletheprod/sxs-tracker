@@ -2,7 +2,7 @@
 
 Theo dõi EXP trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
 
-**[Tải APK Android 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/download/v2.4.0/Sword-Staff-2.4.0.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
+**[Tải APK Android 0.0.1](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.1/Sword-Staff-0.0.1.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
 
 Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ liệu trên máy và không truy cập tài khoản game. Để tải từ kho riêng tư, hãy đăng nhập GitHub bằng tài khoản có quyền truy cập.
 
@@ -24,7 +24,7 @@ Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ l
 
 ## Cài đặt và cập nhật
 
-Mở tệp APK trong phần **Assets** của [bản 2.4.0](https://github.com/appletheprod/sxs-tracker/releases/tag/v2.4.0). Nếu đang dùng 2.3.1, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
+Mở tệp APK trong phần **Assets** của [bản 0.0.1](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.1). Nếu đang dùng bản cũ, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
 
 Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, hãy mở lại để khôi phục lịch còn hiệu lực. Xem [cách xử lý khi chưa nhận được nhắc](android/README.md#thông-báo).
 
