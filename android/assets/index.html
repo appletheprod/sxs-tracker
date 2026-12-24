@@ -1,0 +1,75 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; style-src 'unsafe-inline' 'self' file:; script-src 'self' file:"><title>Sword × Staff</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<header><strong><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd277" d="M5 0h4v2H7v2H6v5h2v2h6v-1h2v2h-2v2h-3v1H5v-1H3v-2H1V9H0V5h2V2h3z"/><path fill="#fff2ac" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2zM3 4h2v4H3z"/></svg> Sword × Staff</strong><button id="edit">Chỉnh sửa</button></header>
+<section class="panel" id="choices" hidden>
+<h2>Chỉnh sửa</h2>
+<button id="onlyRate" class="primary">Chỉ đổi EXP/giờ</button>
+<p>Giữ nguyên cấp, mục tiêu và EXP đã tích.</p>
+<button id="all" class="wide">Chỉnh sửa toàn bộ</button>
+<p>Khi lưu, tiến trình cũ sẽ được thay bằng dữ liệu bạn nhập.</p>
+<button id="closeChoices" class="flat">Hủy</button></section>
+<form id="quick" hidden><div class="panel"><h2>Đổi tốc độ giường</h2>
+<label>EXP/giờ mới<input id="newRate" required inputmode="decimal"></label>
+<p id="keep"></p><p id="quickError" role="alert"></p>
+<button class="primary">Lưu tốc độ</button><button type="button" id="quit" class="flat">Hủy</button></div></form>
+<form id="setup">
+<div class="art" id="setupArt"></div>
+<div class="panel">
+<small id="step">BƯỚC 1 / 2</small>
+<div id="one"><h1>Mùa của bạn</h1>
+<p>Nhập lịch đang hiển thị trên máy chủ. App sẽ tự sang ngày mới theo giờ reset.</p>
+<label>Mùa<select id="season"></select></label><small id="guide"></small>
+<div class="pair"><label>Hôm nay là ngày thứ<input id="day" type="number" min="1" max="999" required></label><label>Tổng số ngày<input id="days" type="number" min="1" max="999" required></label></div>
+<label>Giờ reset theo giờ Việt Nam<input id="reset" type="time" step="60" required></label>
+<p id="end"></p>
+<button class="primary" id="forward" type="button">Tiếp tục →</button></div>
+<div id="two" hidden><h1>Nhân vật và giường</h1>
+<label id="seasonPicker" hidden>Season Level hiện tại<select id="sl"></select></label>
+<label>Tổng cấp hiện tại<input type="number" min="1" id="lv" required></label>
+<small id="range"></small>
+<label id="chooseGoal" hidden>Cấp mục tiêu<select id="goal"></select></label>
+<label><span id="curTitle">EXP trên thanh nhân vật</span><input id="cur" inputmode="numeric" required></label>
+<small aria-live="polite" id="required"></small>
+<label>EXP giường mỗi giờ<input id="rate" inputmode="decimal" placeholder="Ví dụ 35.000" required></label>
+<div class="pair"><label>EXP chưa nhận<input id="bank" inputmode="numeric" required></label><label>Giới hạn giờ<input id="hours" type="number" min="1" max="240" required></label></div>
+<p>Dùng dấu chấm tách nghìn, dấu phẩy cho phần thập phân. Kiểm tra giới hạn tích trữ trong game.</p>
+<label class="line"><span>Nhắc khi đủ EXP</span><input type="checkbox" id="notify"></label>
+<p id="resetNote" hidden>Lưu sẽ đặt lại tiến trình từ số liệu trên và xóa lịch sử nhận gần nhất.</p><button class="primary" id="save">Bắt đầu theo dõi</button><button type="button" class="flat" id="back">Quay lại</button></div>
+<p id="error" role="alert"></p><button type="button" class="flat" id="cancel">Hủy chỉnh sửa</button>
+</div></form>
+<div id="home" hidden>
+<div id="calendar" class="line"><b id="seasonTitle"></b><span id="remaining"></span></div>
+<section class="hero">
+<div class="art" role="img" aria-label="Mèo phù thủy ngủ dưới trăng"></div>
+<div class="pad">
+<div class="line levelLine"><h1 id="level"></h1><b id="pct"></b></div>
+<div class="track"><i id="bar"></i></div><div id="amount"></div>
+</div></section>
+<section class="panel quest">
+<label class="line" id="targetRow"><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffac50" d="M7 0h2v3h2v2h5v3h-2v2h-2v5H9v-2H7v2H4v-5H2V8H0V5h5V3h2z"/><path fill="#ffe686" d="M7 2h2v3h2v1h3v1h-2v2h-2v3H9v-1H7v1H6V9H4V7H2V6h3V5h2z"/><path fill="#fff" d="M6 6h2v2H6z"/></svg><b>Mục tiêu</b><select id="target"></select></label>
+<div class="time"><h2 id="timer"></h2><div id="need"></div><small id="eta"></small></div>
+<p id="future"></p><button class="wide" id="unlock" hidden>Nhập EXP mùa đã mở khóa</button>
+<div class="line bed"><b><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#f8b964" d="M0 2h2v7h12V6h2v9h-2v-3H2v3H0z"/><path fill="#ffe9c7" d="M2 5h4v1h1v2H2z"/><path fill="#c18aff" d="M7 4h5v1h2v4H7z"/><path fill="#8b51db" d="M9 7h5v2H9z"/></svg>EXP giường</b><span id="speed"></span></div>
+<div class="line bank"><b id="stored"></b><small id="full"></small></div><div class="track gold"><i id="bedBar"></i></div>
+<small id="more"></small><button class="primary" id="claim">Nhận EXP giường</button>
+<p id="receipt" role="status"></p></section>
+<details class="panel" id="projection"><summary><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#b28aff" d="M5 0h6v2h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1V4h2V2h2z"/><path fill="#7241c2" d="M4 8h6V6h3v4h-2v1H5V10H4z"/><path fill="#fff" d="M4 4h2V2h2v2H6v2H4z"/><path fill="#ffc869" d="M4 13h8v1h2v2H2v-2h2z"/></svg><b>Dự báo cuối mùa</b><span id="predLv"></span></summary>
+<div class="line"><h2 id="expected"></h2><small id="outcome"></small></div>
+<p id="gap"></p><p id="minSpeed"></p><p id="assume"></p>
+<div class="track thin"><i id="seasonBar"></i></div><small id="dates"></small>
+<details id="preferences"><summary>Lịch mùa và EXP bổ sung</summary>
+<p id="calendarHint"></p>
+<div class="pair"><label>Ngày hiện tại<input type="number" id="today" min="1" max="999"></label>
+<label>Tổng ngày mùa<input type="number" id="duration" min="1" max="999"></label></div>
+<button id="maple" class="flat">Dùng lịch tham khảo</button>
+<label class="line">Ngủ miễn phí mỗi ngày (+2 giờ)<input type="checkbox" id="daily"></label>
+<label class="line" id="usedRow">Đã dùng lượt hôm nay<input type="checkbox" id="used"></label>
+<label>Temporal Crystal dự kiến dùng từ bây giờ<input type="number" id="crystals" min="0" max="99999" step="1"></label>
+<small>Mỗi viên tương đương 2 giờ. Khi đã dùng, giảm số viên còn dự kiến và cập nhật EXP thực trong game.</small>
+<p id="planError" role="alert"></p><button class="primary" id="apply">Lưu dự báo và lịch</button>
+</details></details>
+<section class="panel"><div class="line"><b><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffd277" d="M5 0h4v2H7v2H6v5h2v2h6v-1h2v2h-2v2h-3v1H5v-1H3v-2H1V9H0V5h2V2h3z"/><path fill="#fff2ac" d="M12 1h1v2h2v1h-2v2h-1V4h-2V3h2zM3 4h2v4H3z"/></svg>Nhắc lên cấp</b><button id="bell"></button></div><p id="message"></p><button id="settings" class="flat" hidden>Cài đặt thông báo Android</button></section>
+<details class="panel"><summary><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="#ffac50" d="M7 0h2v3h2v2h5v3h-2v2h-2v5H9v-2H7v2H4v-5H2V8H0V5h5V3h2z"/><path fill="#ffe686" d="M7 2h2v3h2v1h3v1h-2v2h-2v3H9v-1H7v1H6V9H4V7H2V6h3V5h2z"/><path fill="#fff" d="M6 6h2v2H6z"/></svg><b>Các mốc tiếp theo</b></summary><div id="list"></div><small>Dự báo nếu nhận đều trước khi giường đầy. EXP thường và EXP mùa được tính riêng.</small></details>
+<footer>Chỉ theo dõi trên máy này. Hãy nhận trong game cùng lúc và chỉnh lại số liệu khi tốc độ thay đổi.<br>EXP · Purrwikimania<br>Lịch tham khảo · QY Maple và Purrwikimania</footer>
+</div></main>
+<script src="data.js"></script><script src="engine.js"></script><script src="ui.js"></script></body></html>
