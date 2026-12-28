@@ -109,6 +109,7 @@ function preview(){
 }
 function page(b){second=b;show('setupArt',!b);show('one',!b);show('two',b);txt('step',b?'BƯỚC 2 / 2':'BƯỚC 1 / 2');txt('error','');window.scrollTo(0,0)}
 function setup(){
+ txt('scanInfo','')
  show('tabs',false);txt('boostResult','')
  editing=true;show("choices",false);show("resetNote",!!p)
  show('home',false);show('setup',true);show('edit',false);show('cancel',!!p)

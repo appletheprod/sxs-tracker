@@ -105,9 +105,9 @@ for c,flags,base,it,src,an,co,sv in table(96,'<8I'):
    while j<count:
     starts.append(j);op=w[j]&255
     if op in [10,11,12,14,15,16,17]:length=1
-    elif op in [22,26,28,31,34,35,49,56,61,77]:
+    elif op in [22,26,28,31,34,35,49,51,56,61,77]:
      length=2
-     if op in [56,61]:targets.append(j+w[j+1])
+     if op in [51,56,61]:targets.append(j+w[j+1])
     elif op==20:length=3
     elif 110<=op<=114:
      length=3;callee=ms[w[j+1]];nargs=w[j]>>12

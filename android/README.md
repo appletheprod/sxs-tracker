@@ -1,8 +1,16 @@
 # SXS Tracker cho Android
 
-[APK 0.0.2](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.2/Sword-Staff-0.0.2.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.2) · [Tổng quan](../README.md)
+[APK 0.0.3](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.3/Sword-Staff-0.0.3.apk) · [Ghi chú phát hành](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.3) · [Tổng quan](../README.md)
 
-Gói `vn.sx.bed` · bản nguồn 0.0.2 · versionCode 11 · Android 8.0 trở lên (API 26) · target API 34.
+Gói `vn.sx.bed` · bản nguồn 0.0.3 · versionCode 12 · Android 8.0 trở lên (API 26) · target API 34.
+
+## Đọc ảnh Character và Bed
+
+Ở bước **Nhân vật và giường**, chọn **Đọc ảnh Character hoặc Bed**. Nếu đã có hồ sơ, vào **Chỉnh sửa → Chỉnh sửa toàn bộ → Tiếp tục**. Chọn lần lượt hai ảnh dọc nguyên màn hình, chụp gần nhau sau khi nhận EXP. Kiểm tra số rồi lưu. Lưu toàn bộ sẽ đặt lại tiến trình theo dữ liệu mới.
+
+- **Character** điền cấp và EXP hiện tại sau khi đối chiếu mốc lên cấp với bảng EXP của mùa đã chọn. Số K/M là ước tính. Tracker giữ giá trị chi tiết nếu cùng cấp và nằm trong khoảng hiển thị.
+- **Bed** điền EXP/giờ và EXP chưa nhận tại thời điểm chụp. Tracker đối chiếu hai số sức chứa để ước tính số giờ. Kiểm tra lại giới hạn trong game.
+- Ảnh được xử lý trên máy. Bản thử nghiệm hỗ trợ giao diện tiếng Anh như ảnh mẫu. Ảnh cắt, bố cục khác hoặc ký tự khó đọc có thể gây sai số. Chưa có đồng bộ trực tiếp khi bấm nhận, Speed Up hay Temporal Crystal.
 
 ## Thiết lập theo máy chủ
 
@@ -68,11 +76,12 @@ python3 -m venv "$HOME/.venvs/sxs-tracker"
 python3 -m pip install cryptography
 export SXS_SIGNING_KEY="$HOME/sxs-tracker-signing.pem"
 node test.cjs
+node scan-test.cjs
 node planner-test.cjs
 node probe-test.cjs
-python3 package.py Sword-Staff-0.0.2.apk
-python3 verify.py Sword-Staff-0.0.2.apk
-python3 receiver_test.py Sword-Staff-0.0.2.apk
+python3 package.py Sword-Staff-0.0.3.apk
+python3 verify.py Sword-Staff-0.0.3.apk
+python3 receiver_test.py Sword-Staff-0.0.3.apk
 ```
 
 Nếu tệp khóa chưa tồn tại, trình đóng gói sẽ tạo khóa mới. Giữ khóa ngoài repo và sao lưu riêng. Muốn cập nhật bản đã phát hành, cần dùng đúng khóa ký cũ. Bản tự build bằng khóa khác chỉ nên cài trên máy thử riêng.
@@ -85,7 +94,7 @@ Chạy tiếp trong cùng môi trường và thư mục để ký gói kiểm th
 python3 build_probe.py
 python3 verify.py SXS-Probe.apk --probe
 cd ..
-shasum -a 256 android/Sword-Staff-0.0.2.apk android/SXS-Probe.apk
+shasum -a 256 android/Sword-Staff-0.0.3.apk android/SXS-Probe.apk
 ```
 
 Hai script macOS dùng Android SDK tại `$HOME/Library/Android/sdk` và ảnh máy ảo Android 14 ARM64. Với bản tự build, đối chiếu và cập nhật SHA-256 của app trong [Test-Android.command](../Test-Android.command) và của Probe trong [features.zsh](features.zsh).

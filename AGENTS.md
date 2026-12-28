@@ -9,6 +9,6 @@
 
 ## Phiên bản Android
 
-- Hai bản thử nghiệm đầu tiên là `0.0.1` và `0.0.2`. Bản tiếp theo là `0.0.3`. Tăng số cuối trong chuỗi `0.0.x` đến khi chủ dự án chốt beta.
+- Hai bản thử nghiệm đầu tiên là `0.0.1` và `0.0.2`. Bản tiếp theo là `0.0.4`. Tăng số cuối trong chuỗi `0.0.x` đến khi chủ dự án chốt beta.
 - Bắt đầu beta ở `0.1.1`. Bắt đầu phát hành chính thức ở `1.0.0`. Chỉ chuyển giai đoạn khi chủ dự án xác nhận.
-- Dùng cùng số phiên bản cho versionName, tên APK, README, script và GitHub Release, thêm tiền tố v cho tag. Tăng versionCode độc lập qua mọi giai đoạn, tiếp theo là 12 sau bản 0.0.2.
+- Dùng cùng số phiên bản cho versionName, tên APK, README, script và GitHub Release, thêm tiền tố v cho tag. Tăng versionCode độc lập qua mọi giai đoạn, tiếp theo là 13 sau bản 0.0.3.

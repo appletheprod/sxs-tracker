@@ -24,6 +24,10 @@
 <p id="end"></p>
 <button class="primary" id="forward" type="button">Tiếp tục →</button></div>
 <div id="two" hidden><h1>Nhân vật và giường</h1>
+<button class="wide" type="button" id="scanPick">Đọc ảnh Character hoặc Bed</button>
+<input hidden type="file" id="scanFile" accept="image/*">
+<small>Chọn từng ảnh dọc toàn màn hình. Ảnh được xử lý trên máy. Kiểm tra số trước khi lưu.</small>
+<p role="status" id="scanInfo"></p>
 <label id="seasonPicker" hidden>Season Level hiện tại<select id="sl"></select></label>
 <label>Tổng cấp hiện tại<input type="number" min="1" id="lv" required></label>
 <small id="range"></small>
@@ -132,4 +136,4 @@
 </div>
 <footer>Tham khảo Purrwikimania · Primostars & Level-up Costs<br>Dự báo theo thu nhập đã nhập. Không tự ước tính phần thưởng ngẫu nhiên.</footer>
 </section></main>
-<script src="data.js"></script><script src="engine.js"></script><script src="star-data.js"></script><script src="stars.js"></script><script src="ui.js"></script><script src="star-ui.js"></script></body></html>
+<script src="data.js"></script><script src="engine.js"></script><script src="star-data.js"></script><script src="stars.js"></script><script src="ui.js"></script><script src="star-ui.js"></script><script src="digits.js"></script><script src="scan.js"></script><script src="scan-ui.js"></script></body></html>

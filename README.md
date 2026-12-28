@@ -2,11 +2,19 @@
 
 Theo dõi EXP và lập kế hoạch Primostar trong **Sword × Staff**. Nhập cấp và tốc độ giường để biết còn bao lâu đến mục tiêu, khi nào cần nhận EXP và cuối mùa có thể đạt cấp nào.
 
-**[Tải APK Android 0.0.2](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.2/Sword-Staff-0.0.2.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
+**[Tải APK Android 0.0.3](https://github.com/appletheprod/sxs-tracker/releases/download/v0.0.3/Sword-Staff-0.0.3.apk)** · [Bản phát hành](https://github.com/appletheprod/sxs-tracker/releases/latest) · [Hướng dẫn Android](android/README.md) · [Bản web](web/README.md)
 
 Android 8.0 trở lên. Ứng dụng hoạt động ngoại tuyến, lưu dữ liệu trên máy và không truy cập tài khoản game. Để tải từ kho riêng tư, hãy đăng nhập GitHub bằng tài khoản có quyền truy cập.
 
 <img src="docs/android-2.4.0.png" align="right" width="245" alt="SXS Tracker trên Android 14 với cấp hiện tại, đồng hồ đếm ngược, EXP giường và dự báo cuối mùa">
+
+## Đọc ảnh Character và Bed
+
+Ở bước **Nhân vật và giường**, chọn **Đọc ảnh Character hoặc Bed**. Nếu đã có hồ sơ, vào **Chỉnh sửa → Chỉnh sửa toàn bộ → Tiếp tục**. Chọn lần lượt hai ảnh dọc nguyên màn hình, chụp gần nhau sau khi nhận EXP. Kiểm tra số rồi lưu. Lưu toàn bộ sẽ đặt lại tiến trình theo dữ liệu mới.
+
+- **Character** điền cấp và EXP hiện tại sau khi đối chiếu mốc lên cấp với bảng EXP của mùa đã chọn. Số K/M là ước tính. Tracker giữ giá trị chi tiết nếu cùng cấp và nằm trong khoảng hiển thị.
+- **Bed** điền EXP/giờ và EXP chưa nhận tại thời điểm chụp. Tracker đối chiếu hai số sức chứa để ước tính số giờ. Kiểm tra lại giới hạn trong game.
+- Ảnh được xử lý trên máy. Bản thử nghiệm hỗ trợ giao diện tiếng Anh như ảnh mẫu. Ảnh cắt, bố cục khác hoặc ký tự khó đọc có thể gây sai số. Chưa có đồng bộ trực tiếp khi bấm nhận, Speed Up hay Temporal Crystal.
 
 ## Dùng lần đầu
 
@@ -29,13 +37,13 @@ Chọn mùa và nhập cấp từng món, vật liệu đang có, thu nhập the
 
 ## Cài đặt và cập nhật
 
-Mở tệp APK trong phần **Assets** của [bản 0.0.2](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.2). Nếu đang dùng bản cũ cùng chữ ký, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
+Mở tệp APK trong phần **Assets** của [bản 0.0.3](https://github.com/appletheprod/sxs-tracker/releases/tag/v0.0.3). Nếu đang dùng bản cũ cùng chữ ký, chọn cập nhật trực tiếp để giữ hồ sơ. Gỡ ứng dụng hoặc xóa dữ liệu sẽ làm mất hồ sơ trên máy.
 
 Android có thể gửi nhắc muộn. Nếu đã buộc dừng ứng dụng, hãy mở lại để khôi phục lịch còn hiệu lực. Xem [cách xử lý khi chưa nhận được nhắc](android/README.md#thông-báo).
 
 ## Phiên bản
 
-Các bản thử nghiệm dùng dãy `0.0.x`, bắt đầu từ `0.0.1`. Beta bắt đầu ở `0.1.1` và bản chính thức bắt đầu ở `1.0.0`. Nếu đã cài bản mang số cũ 2.6.0, có thể cập nhật lên 0.0.2 mà không cần gỡ ứng dụng.
+Các bản thử nghiệm dùng dãy `0.0.x`, bắt đầu từ `0.0.1`. Beta bắt đầu ở `0.1.1` và bản chính thức bắt đầu ở `1.0.0`. Nếu đã cài bản mang số cũ 2.6.0, có thể cập nhật lên 0.0.3 mà không cần gỡ ứng dụng.
 
 ## Phát triển
 
